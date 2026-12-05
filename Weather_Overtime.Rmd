@@ -1,0 +1,26 @@
+---
+title: "Weather_Overtime"
+output: html_document
+---
+
+```{r}
+library(tidyverse)
+library(dplyr)
+library(Heenan445Package)
+```
+
+```{r}
+# Plot maximum temperature from 2015 through 2019
+Flagstaff_Weather %>%
+  filter(DATE >= as.Date("2015-01-01"),
+         DATE <= as.Date("2019-12-31")) %>%
+  ggplot(aes(x = DATE, y = TMAX)) +
+  geom_line(color = "blue") +
+  labs(
+    title = "Maximum Temperature in Flagstaff (2015-2019)",
+    x = "Date",
+    y = "Maximum Temperature (°F)"
+  ) +
+  theme_minimal()
+```
+
